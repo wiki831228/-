@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="臘腸電子雞">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>臘腸狗電子雞</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--panel:#171717;--line:#40372e;--cream:#f4d7ad;--gold:#e8ad5c;--pink:#e78e9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8eddf;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+main{max-width:520px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;letter-spacing:2px;color:#d7ad7d}.title{font-size:22px;font-weight:900}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px}
+.weather{display:flex;justify-content:space-between;align-items:center;gap:8px}.weather strong{font-size:17px}.muted{color:#bcae9d;font-size:12px;line-height:1.6}
+.pet{text-align:center;position:relative;overflow:hidden}.photo{width:min(76%,290px);height:240px;object-fit:cover;object-position:center 25%;border-radius:18px;border:1px solid #574431;box-shadow:0 8px 28px #000;display:block;margin:18px auto 8px}
+.face{font-size:50px;display:none}.petname{font-size:22px;font-weight:900}.speech{color:#f3c991;font-size:14px;min-height:23px;margin:8px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-top:12px}.stathead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.meter{height:11px;border:1px solid #806c55;background:#302820;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;transition:width .25s}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{background:var(--cream);color:#24190f;border:0;border-radius:15px;padding:15px 8px;font-size:17px;font-weight:900;box-shadow:inset 0 -3px #b48c61}.actions button:active{transform:scale(.97)}button:disabled{opacity:.4}
+.secondary{background:#30251b!important;color:#f5d6ac!important;border:1px solid #785a3c!important;box-shadow:none!important}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{font-size:23px;font-weight:900}.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.mood{background:#1b1b1b;border:1px solid #494037;border-radius:13px;padding:9px 3px;text-align:center;font-size:12px}.mood b{display:block;font-size:25px;margin-bottom:3px}
+.notice{border:1px solid #725438;color:#f1c994;border-radius:14px;padding:12px;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#8e8173;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">MY LITTLE DACHSHUND</div><div class="title">🐾 臘腸狗養成日記</div></div><div class="muted" id="time">載入中</div></header>
+<section class="panel weather">
+ <div><strong id="weather">🌤 正在查詢天氣…</strong><div class="muted" id="weatherDetail">允許定位可取得所在地天氣</div><div id="clothes" style="margin-top:7px;color:#f2c98c;font-size:13px">👕 今日穿搭：準備中</div></div>
+ <div id="outfit" style="font-size:42px">🐶</div>
+</section>
+<section class="panel pet">
+ <div class="eyebrow">TODAY'S BOSS</div>
+ <img class="photo" id="dogPhoto" src="assets/dachshund.jpg" alt="你的黑棕色長毛臘腸狗">
+ <div class="face" id="face">🐶</div>
+ <div class="petname">小臘腸</div><div class="speech" id="speech">汪！快來陪我玩～</div>
+ <div class="muted" id="angryTimer"></div>
+ <div class="stats">
+  <div><div class="stathead"><span>🍖 飽足</span><b id="foodNum">80%</b></div><div class="meter"><div class="fill" id="foodBar" style="width:80%;background:var(--gold)"></div></div></div>
+  <div><div class="stathead"><span>💗 心情</span><b id="moodNum">80%</b></div><div class="meter"><div class="fill" id="moodBar" style="width:80%;background:var(--pink)"></div></div></div>
+ </div>
+</section>
+<section class="actions">
+ <button id="feed">🍚 餵飯</button><button id="pet">🖐️ 摸摸</button>
+ <button id="treat" class="secondary" hidden>🦴 零食和好</button><button id="reset" class="secondary">↻ 重整照顧紀錄</button>
+</section>
+<section class="panel row"><div><div class="muted">被咬次數</div><div class="count" id="bites">0 次</div></div><div style="text-align:right"><div class="muted">互動次數</div><div class="count" id="interactions">0 次</div></div></section>
+<div class="eyebrow">🎭 臘腸狗的七種表情</div>
+<section class="moods">
+ <div class="mood"><b>😍</b>開心</div><div class="mood"><b>🐶</b>還好</div><div class="mood"><b>😴</b>想睡</div><div class="mood"><b>🥺</b>餓扁</div>
+ <div class="mood"><b>😒</b>瞪人</div><div class="mood"><b>😡</b>翻臉</div><div class="mood"><b>🦷</b>咬人</div>
+</section>
+<section class="panel"><b>📜 今日小日記</b><div class="muted" id="log" style="margin-top:7px">小臘腸來到新家了！記得餵牠喔。</div></section>
+<div class="notice" id="installHint">📱 安裝方式：在 Safari 開啟此網站，按「分享」→「加入主畫面」。</div>
+<footer>好好照顧牠，牠就會越來越愛你 ❤️</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='dachshund-pet-v1';
+const defaults={food:80,mood:80,bites:0,interactions:0,lastPet:0,petStage:0,angryUntil:0,lastTick:Date.now(),log:'小臘腸來到新家了！記得餵牠喔。'};
+let s={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(s));
+const moods={開心:'😍',還好:'🐶',想睡:'😴',餓扁:'🥺',瞪人:'😒',翻臉:'😡',咬人:'🦷'};
+function moodNow(){if(Date.now()<s.angryUntil)return'翻臉';if(s.petStage===2)return'咬人';if(s.petStage===1)return'瞪人';if(s.food<20)return'餓扁';if(s.mood<20)return'想睡';return s.mood>=75?'開心':'還好'}
+function render(){
+ const m=moodNow();$('face').textContent=moods[m];$('face').style.display='block';
+ $('speech').textContent=({開心:'好喜歡你！再陪我玩嘛 ❤️',還好:'汪！今天心情普通。',想睡:'讓我睡一下嘛 Zzz',餓扁:'肚子空空的…飯飯呢？',瞪人:'你是不是摸太快了？😒',翻臉:'我還在生氣！拿零食來！',咬人:'汪！不准再亂摸！🦷'})[m];
+ $('foodNum').textContent=Math.round(s.food)+'%';$('moodNum').textContent=Math.round(s.mood)+'%';$('foodBar').style.width=s.food+'%';$('moodBar').style.width=s.mood+'%';
+ $('bites').textContent=s.bites+' 次';$('interactions').textContent=s.interactions+' 次';$('log').textContent=s.log;
+ const angry=Date.now()<s.angryUntil;$('treat').hidden=!angry;$('feed').disabled=angry;$('pet').disabled=angry;
+ $('angryTimer').textContent=angry?'翻臉中，剩餘 '+Math.ceil((s.angryUntil-Date.now())/60000)+' 分鐘':'';
+ $('time').textContent=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+}
+function log(t){s.log=t;save();render()}
+$('feed').onclick=()=>{if(Date.now()<s.angryUntil)return;s.food=Math.min(100,s.food+32);s.mood=Math.min(100,s.mood+8);s.interactions++;log('🍚 吃飽了！小臘腸開心地搖尾巴～')};
+$('pet').onclick=()=>{if(Date.now()<s.angryUntil)return;const n=Date.now();s.interactions++;if(n-s.lastPet<5000){if(s.petStage===0){s.petStage=1;s.mood=Math.max(0,s.mood-10);log('😒 小臘腸瞪了你一眼！摸慢一點啦！')}else{s.petStage=2;s.bites++;s.angryUntil=n+30*60*1000;log('🦷 啊！被咬了！小臘腸翻臉 30 分鐘！拿零食和好吧。')}}else{s.petStage=0;s.mood=Math.min(100,s.mood+12);log('❤️ 摸摸好舒服！小臘腸開心地靠過來。')}s.lastPet=n;save();render()};
+$('treat').onclick=()=>{if(Date.now()<s.angryUntil){s.angryUntil=0;s.petStage=0;s.mood=Math.min(100,s.mood+25);s.food=Math.min(100,s.food+8);log('🦴 零食收到！小臘腸終於原諒你了！')}};
+$('reset').onclick=()=>{if(confirm('確定要重設飽足、心情和被咬紀錄嗎？')){s={...defaults,lastTick:Date.now()};save();render()}};
+function tick(){const now=Date.now(),mins=Math.max(0,Math.min(1440,(now-s.lastTick)/60000));s.food=Math.max(0,s.food-mins*.35);if(s.food<20)s.mood=Math.max(0,s.mood-mins*.5);if(s.food>70&&s.mood<100)s.mood=Math.min(100,s.mood+mins*.08);s.lastTick=now;if(now>=s.angryUntil&&s.petStage===2)s.petStage=0;save();render()}
+tick();setInterval(tick,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+async function weather(){
+ let lat=24.1477,lon=120.6736,place='台中（預設位置）';
+ try{if(navigator.geolocation){const p=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{timeout:7000,maximumAge:600000}));lat=p.coords.latitude;lon=p.coords.longitude;place='目前所在地'}}
+ catch(e){}
+ try{
+ const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,precipitation,rain,showers,weather_code&daily=precipitation_probability_max&forecast_days=1&timezone=auto`;
+ const r=await fetch(u);if(!r.ok)throw Error();const d=await r.json(),c=d.current,t=c.temperature_2m,code=c.weather_code;
+ const rainy=c.precipitation>0||c.rain>0||c.showers>0||[51,53,55,61,63,65,80,81,82,95,96,99].includes(code);
+ const desc=code===0?'晴朗':code<=3?'多雲':code<=48?'有霧':code<=67?'降雨':code<=77?'降雪':code<=82?'陣雨':'雷雨';
+ $('weather').textContent=`${rainy?'🌧️':t>=28?'☀️':'🌤️'} ${t}°C · ${desc}`;
+ $('weatherDetail').textContent=`${place}｜今日降雨機率 ${d.daily?.precipitation_probability_max?.[0]??'—'}%`;
+ let outfit=rainy?'雨衣':t<18?'羽絨衣':t>=28?'墨鏡':'薄外套';
+ $('clothes').textContent='👕 狗狗穿搭：'+outfit+'｜你也記得適時添衣';
+ $('outfit').textContent=rainy?'🌧️🐕':t<18?'🧥🐕':t>=28?'🕶️🐕':'👕🐕';
+ }catch(e){$('weather').textContent='天氣暫時無法讀取';$('weatherDetail').textContent='請檢查網路或定位權限';$('clothes').textContent='出門前記得查看當地天氣'}
+}
+weather();setInterval(weather,30*60*1000);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
