@@ -1,20 +1,19 @@
-臘腸狗電子雞｜iPhone 安裝說明
+臘腸狗電子雞｜真人照片版更新包
 
-重要：這是一個可加入主畫面的網頁 App（PWA），不是原生 WidgetKit App。
-要安裝到 iPhone，請先把整個資料夾上傳到支援 HTTPS 的靜態網站代管服務，取得網站網址。
+內容：
+- index.html：電子雞主畫面、餵食/摸摸/情緒/生氣與零食和好機制、自訂名字
+- assets/dachshund.jpg：你這次重新上傳的臘腸狗照片
+- manifest.webmanifest、sw.js、icon.svg：iPhone 主畫面安裝與快取設定
 
-建議方式（免電腦）：
-1. 在 iPhone Safari 開啟 GitHub 網站並登入／建立帳號。
-2. 建立公開或私人 repository（私人 repo 的 Pages 功能依 GitHub 方案限制）。
-3. 將本資料夾中的所有檔案與 assets/dachshund.jpg 上傳，保留資料夾結構。
-4. 在 repository Settings → Pages 啟用部署，等待網站網址產生。
-5. 用 iPhone Safari 開啟該 HTTPS 網址。
-6. 點分享 → 加入主畫面 → 加入。
-7. 第一次使用天氣時，允許 Safari 使用位置。
+用 iPhone 更新 GitHub：
+1. 解壓縮此 ZIP（可用「檔案」App 點 ZIP）。
+2. 開啟 Safari，進入 https://github.com/wiki831228/-
+3. 先把 index.html 上傳到專案根目錄，覆蓋舊檔。
+4. 建立 assets 資料夾（若尚未存在），把 assets/dachshund.jpg 上傳到該資料夾。
+5. 再把 manifest.webmanifest、sw.js、icon.svg 上傳到專案根目錄並覆蓋舊檔。
+6. GitHub Pages 部署完成後，重新開啟網站；若仍看到舊畫面，關閉舊分頁再重新開啟。
 
-注意：
-- PWA 必須由 HTTPS 網址提供，直接點開本機 HTML 無法完整安裝。
-- iOS 主畫面網頁 App 的背景執行、通知與更新頻率受系統限制。
-- 天氣由 Open-Meteo 提供；定位拒絕或失敗時使用台中預設座標。
-- 遊戲狀態存在此裝置的瀏覽器本機儲存空間；清除網站資料可能使紀錄消失。
-- 目前版本用同一張狗狗照片搭配表情符號呈現心情；後續可再加入各表情專屬照片素材。
+重要：
+- 請保留檔案路徑：assets/dachshund.jpg，不要把照片放在根目錄。
+- GitHub 網頁介面若一次無法覆蓋多個檔案，請逐一上傳/提交。
+- 目前這個 ZIP 已包含照片與程式，但尚未直接寫入你的 GitHub，也不代表 Pages 已部署。
