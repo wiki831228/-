@@ -37,7 +37,7 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
 </section>
 <section class="panel pet">
  <div class="eyebrow">TODAY'S BOSS</div>
- <img class="photo" id="dogPhoto" src="https://raw.githubusercontent.com/wiki831228/-/main/assets/dachshund.jpg" alt="你的黑棕色長毛臘腸狗">
+ <div class="photo" id="dogSprite" role="img" aria-label="半擬真臘腸狗" style="background-image:url('https://raw.githubusercontent.com/wiki831228/-/main/assets/dog-poses.png');background-size:300% 200%;background-position:0% 0%;background-repeat:no-repeat"></div>
  <div class="petname" id="petNameDisplay">小臘腸</div>
  <div class="namebox"><input id="petNameInput" maxlength="12" placeholder="幫電子狗取個名字" aria-label="電子狗名字"><button id="saveName" type="button">儲存名字</button></div>
  <div class="muted">名字可隨時修改，會自動保存在這台手機</div>
@@ -89,6 +89,21 @@ $('treat').onclick=()=>{if(Date.now()<s.angryUntil){s.angryUntil=0;s.petStage=0;
 $('reset').onclick=()=>{if(confirm('確定要重設飽足、心情和被咬紀錄嗎？')){s={...defaults,lastTick:Date.now(),dogName:dogName()};save();render()}};
 function tick(){const now=Date.now(),mins=Math.max(0,Math.min(1440,(now-s.lastTick)/60000));s.food=Math.max(0,s.food-mins*.35);if(s.food<20)s.mood=Math.max(0,s.mood-mins*.5);if(s.food>70&&s.mood<100)s.mood=Math.min(100,s.mood+mins*.08);s.lastTick=now;if(now>=s.angryUntil&&s.petStage===2)s.petStage=0;save();render()}
 tick();setInterval(tick,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+let poseIndex=0;
+
+const poseFrames=[
+  '0% 0%',
+  '50% 0%',
+  '100% 0%',
+  '0% 100%',
+  '50% 100%',
+  '100% 100%'
+];
+
+setInterval(()=>{
+  poseIndex=(poseIndex+1)%poseFrames.length;
+  $('dogSprite').style.backgroundPosition=poseFrames[poseIndex];
+},2500);
 async function weather(){
  let lat=24.1477,lon=120.6736,place='台中（預設位置）';
  try{if(navigator.geolocation){const p=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{timeout:7000,maximumAge:600000}));lat=p.coords.latitude;lon=p.coords.longitude;place='目前所在地'}}
