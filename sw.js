@@ -1,4 +1,4 @@
-const CACHE='doxie-v6';
+const CACHE='doxie-v7';
 const FILES=[
   './',
   './index.html',
