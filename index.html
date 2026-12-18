@@ -30,6 +30,8 @@ header{display:flex;justify-content:space-between;align-items:center}.eyebrow{fo
   box-shadow:0 8px 28px #000;
   display:block;
   margin:18px auto 12px;
+  animation: dogIdle 3s ease-in-out infinite;
+transform-origin: center bottom;
 }
 .petname{font-size:22px;font-weight:900}.speech{color:#f3c991;font-size:14px;min-height:23px;margin:8px 0}
 .namebox{display:flex;gap:8px;max-width:340px;margin:10px auto}.namebox input{flex:1;min-width:0;background:#29231d;color:#fff0dc;border:1px solid #806c55;border-radius:11px;padding:10px;font-size:15px}
@@ -39,6 +41,14 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
 .actions button:active{transform:scale(.97)}button:disabled{opacity:.4}.secondary{background:#30251b!important;color:#f5d6ac!important;border:1px solid #785a3c!important;box-shadow:none!important}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{font-size:23px;font-weight:900}.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.mood{background:#1b1b1b;border:1px solid #494037;border-radius:13px;padding:9px 3px;text-align:center;font-size:12px}.mood b{display:block;font-size:25px;margin-bottom:3px}
 .notice{border:1px solid #725438;color:#f1c994;border-radius:14px;padding:12px;font-size:13px;line-height:1.6}footer{text-align:center;color:#8e8173;font-size:11px}
+@keyframes dogIdle {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.008);
+  }
+}
 </style>
 </head>
 <body>
