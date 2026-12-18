@@ -17,7 +17,20 @@ main{max-width:520px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 1
 header{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;letter-spacing:2px;color:#d7ad7d}.title{font-size:22px;font-weight:900}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px}
 .weather{display:flex;justify-content:space-between;align-items:center;gap:8px}.weather strong{font-size:17px}.muted{color:#bcae9d;font-size:12px;line-height:1.6}
-.pet{text-align:center;position:relative;overflow:hidden}.photo{width:min(82%,330px);height:300px;object-fit:contain;object-position:center;background:#211b16;border-radius:18px;border:1px solid #574431;box-shadow:0 8px 28px #000;display:block;margin:18px auto 8px}
+.pet{text-align:center;position:relative;overflow:hidden}.photo{
+  width:100%;
+  max-width:440px;
+  height:auto;
+  max-height:560px;
+  object-fit:contain;
+  object-position:center;
+  background:transparent;
+  border-radius:16px;
+  border:0;
+  box-shadow:0 8px 28px #000;
+  display:block;
+  margin:18px auto 12px;
+}
 .petname{font-size:22px;font-weight:900}.speech{color:#f3c991;font-size:14px;min-height:23px;margin:8px 0}
 .namebox{display:flex;gap:8px;max-width:340px;margin:10px auto}.namebox input{flex:1;min-width:0;background:#29231d;color:#fff0dc;border:1px solid #806c55;border-radius:11px;padding:10px;font-size:15px}
 button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;border-radius:11px;padding:10px 13px;font-weight:800}
@@ -37,7 +50,7 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
 </section>
 <section class="panel pet">
  <div class="eyebrow">TODAY'S BOSS</div>
-<img class="photo" id="dogSprite" src="./assets/dachshund.jpg" alt="半擬真臘腸狗">
+<img class="photo" id="dogSprite" src="./assets/dachshund-room.jpg" alt="溫馨房間裡的半寫實臘腸狗">
  <div class="petname" id="petNameDisplay">小臘腸</div>
  <div class="namebox"><input id="petNameInput" maxlength="12" placeholder="幫電子狗取個名字" aria-label="電子狗名字"><button id="saveName" type="button">儲存名字</button></div>
  <div class="muted">名字可隨時修改，會自動保存在這台手機</div>
