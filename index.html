@@ -73,6 +73,20 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
 .actions button:active{transform:scale(.97)}button:disabled{opacity:.4}.secondary{background:#30251b!important;color:#f5d6ac!important;border:1px solid #785a3c!important;box-shadow:none!important}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{font-size:23px;font-weight:900}.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.mood{background:#1b1b1b;border:1px solid #494037;border-radius:13px;padding:9px 3px;text-align:center;font-size:12px}.mood b{display:block;font-size:25px;margin-bottom:3px}
 .notice{border:1px solid #725438;color:#f1c994;border-radius:14px;padding:12px;font-size:13px;line-height:1.6}footer{text-align:center;color:#8e8173;font-size:11px}
+/* 臘腸狗自然呼吸動畫 */
+@keyframes dogBreathing {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.012);
+  }
+}
+
+.pet-scene.is-separated .photo {
+  animation: dogBreathing 3.5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
 </style>
 </head>
 <body>
