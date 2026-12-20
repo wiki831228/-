@@ -17,22 +17,54 @@ main{max-width:520px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 1
 header{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;letter-spacing:2px;color:#d7ad7d}.title{font-size:22px;font-weight:900}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px}
 .weather{display:flex;justify-content:space-between;align-items:center;gap:8px}.weather strong{font-size:17px}.muted{color:#bcae9d;font-size:12px;line-height:1.6}
-.pet{text-align:center;position:relative;overflow:hidden}.photo{
+.pet{text-align:center;position:relative;overflow:hidden}
+.pet-scene{
   width:100%;
   max-width:440px;
-  height:auto;
-  max-height:560px;
-  object-fit:contain;
-  object-position:center;
-  background:transparent;
-  border-radius:16px;
-  border:0;
-  box-shadow:0 8px 28px #000;
-  display:block;
+  aspect-ratio:0.914;
   margin:18px auto 12px;
-  animation: dogIdle 3s ease-in-out infinite;
-transform-origin: center bottom;
+  position:relative;
+  overflow:hidden;
+  border-radius:16px;
+  background:#d8c2a8 center/cover no-repeat;
+  box-shadow:0 8px 28px #000;
 }
+
+.pet-scene .photo{
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  object-position:center bottom;
+  display:block;
+  margin:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  animation:none;
+}
+
+.pet-scene.is-separated .photo{
+  position:absolute;
+  width:82%;
+  height:88%;
+  left:9%;
+  bottom:0;
+  object-fit:contain;
+  object-position:center bottom;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+.pet-scene.assets-pending .photo{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  margin:0;
+}
+
 .petname{font-size:22px;font-weight:900}.speech{color:#f3c991;font-size:14px;min-height:23px;margin:8px 0}
 .namebox{display:flex;gap:8px;max-width:340px;margin:10px auto}.namebox input{flex:1;min-width:0;background:#29231d;color:#fff0dc;border:1px solid #806c55;border-radius:11px;padding:10px;font-size:15px}
 button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;border-radius:11px;padding:10px 13px;font-weight:800}
@@ -41,14 +73,6 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
 .actions button:active{transform:scale(.97)}button:disabled{opacity:.4}.secondary{background:#30251b!important;color:#f5d6ac!important;border:1px solid #785a3c!important;box-shadow:none!important}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.count{font-size:23px;font-weight:900}.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.mood{background:#1b1b1b;border:1px solid #494037;border-radius:13px;padding:9px 3px;text-align:center;font-size:12px}.mood b{display:block;font-size:25px;margin-bottom:3px}
 .notice{border:1px solid #725438;color:#f1c994;border-radius:14px;padding:12px;font-size:13px;line-height:1.6}footer{text-align:center;color:#8e8173;font-size:11px}
-@keyframes dogIdle {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-5px) scale(1.008);
-  }
-}
 </style>
 </head>
 <body>
