@@ -87,6 +87,49 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
   animation: dogBreathing 3.5s ease-in-out infinite;
   transform-origin: center bottom;
 }
+
+/* 獨立眼皮與尾巴動畫層 */
+.pet-scene { isolation:isolate; }
+.pet-scene .photo { z-index:1; }
+.dog-eyelid {
+  position:absolute; z-index:3; width:8.1%; height:0;
+  top:18.1%; border-radius:50%;
+  background:linear-gradient(180deg,#2a1914 0%,#1b100e 65%,#5a3829 100%);
+  opacity:0; pointer-events:none;
+}
+.dog-eyelid-left { left:37.4%; }
+.dog-eyelid-right { left:55.8%; }
+.pet-scene.is-blinking .dog-eyelid {
+  height:2.4%; opacity:.98;
+  animation: eyelidClose 150ms ease-in-out;
+}
+@keyframes eyelidClose {
+  0% { height:0; opacity:0; }
+  55% { height:2.6%; opacity:1; }
+  100% { height:2.4%; opacity:.98; }
+}
+.dog-tail {
+  position:absolute; z-index:2; width:31%; height:25%;
+  right:4%; top:39%; overflow:visible;
+  transform-origin:13% 82%;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 3px #0006);
+}
+.pet-scene.is-wagging .dog-tail {
+  animation: tailWag 260ms ease-in-out infinite alternate;
+}
+@keyframes tailWag {
+  from { transform:rotate(-19deg) translateY(2px); }
+  to { transform:rotate(19deg) translateY(-3px); }
+}
+.pet-scene.is-wagging .dog-tail .tail-shape {
+  transform-origin:12% 82%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-scene.is-separated .photo,
+  .pet-scene.is-wagging .dog-tail { animation:none; }
+}
+
 </style>
 </head>
 <body>
@@ -99,7 +142,22 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
 <section class="panel pet">
  <div class="eyebrow">TODAY'S BOSS</div>
 <div class="pet-scene" id="petScene">
-  <img class="photo" id="dogSprite" src="./assets/dachshund-room.jpg" alt="臘腸狗">
+  <img class="photo" id="dogSprite" src="./assets/dog-base.png" alt="臘腸狗">
+  <span class="dog-eyelid dog-eyelid-left" aria-hidden="true"></span>
+  <span class="dog-eyelid dog-eyelid-right" aria-hidden="true"></span>
+  <svg class="dog-tail" viewBox="0 0 180 130" aria-hidden="true">
+    <defs>
+      <linearGradient id="tailFur" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#17100e"/>
+        <stop offset=".48" stop-color="#39231b"/>
+        <stop offset=".78" stop-color="#68402c"/>
+        <stop offset="1" stop-color="#1c1210"/>
+      </linearGradient>
+    </defs>
+    <path class="tail-shape" d="M12 105 C40 75 55 35 91 22 C120 10 148 28 155 51 C162 75 145 98 126 103 C137 83 129 64 111 61 C88 56 69 83 54 111 Z" fill="url(#tailFur)" stroke="#170f0d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M34 93 Q72 47 110 37 M51 104 Q86 65 129 59" fill="none" stroke="#8b6041" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+
 </div>
  <div class="petname" id="petNameDisplay">小臘腸</div>
  <div class="namebox"><input id="petNameInput" maxlength="12" placeholder="幫電子狗取個名字" aria-label="電子狗名字"><button id="saveName" type="button">儲存名字</button></div>
@@ -152,21 +210,7 @@ $('treat').onclick=()=>{if(Date.now()<s.angryUntil){s.angryUntil=0;s.petStage=0;
 $('reset').onclick=()=>{if(confirm('確定要重設飽足、心情和被咬紀錄嗎？')){s={...defaults,lastTick:Date.now(),dogName:dogName()};save();render()}};
 function tick(){const now=Date.now(),mins=Math.max(0,Math.min(1440,(now-s.lastTick)/60000));s.food=Math.max(0,s.food-mins*.35);if(s.food<20)s.mood=Math.max(0,s.mood-mins*.5);if(s.food>70&&s.mood<100)s.mood=Math.min(100,s.mood+mins*.08);s.lastTick=now;if(now>=s.angryUntil&&s.petStage===2)s.petStage=0;save();render()}
 tick();setInterval(tick,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
-let poseIndex=0;
 
-const poseFrames=[
-  '0% 0%',
-  '50% 0%',
-  '100% 0%',
-  '0% 100%',
-  '50% 100%',
-  '100% 100%'
-];
-
-setInterval(()=>{
-  poseIndex=(poseIndex+1)%poseFrames.length;
-  $('dogSprite').style.backgroundPosition=poseFrames[poseIndex];
-},2500);
 async function weather(){
  let lat=24.1477,lon=120.6736,place='台中（預設位置）';
  try{if(navigator.geolocation){const p=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{timeout:7000,maximumAge:600000}));lat=p.coords.latitude;lon=p.coords.longitude;place='目前所在地'}}
@@ -186,5 +230,6 @@ async function weather(){
 weather();setInterval(weather,30*60*1000);
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+
 <script src="./assets/dog-animation.js"></script>
 </body></html>
