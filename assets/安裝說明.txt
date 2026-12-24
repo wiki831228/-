@@ -1,0 +1,28 @@
+臘腸狗電子雞｜整合版本（呼吸、眨眼、搖尾巴）
+
+檔案：
+- index.html：依照你提供的目前版本整合，原有餵飯、摸摸、改名、天氣、心情等程式保留。
+- assets/dog-base.png：透明小狗本體。
+- assets/room-bg.jpg：溫馨房間背景。
+- assets/dog-animation.js：自動呼吸、眨眼、搖尾巴控制器。
+
+本版動作說明：
+- 呼吸：透明狗狗圖層以 CSS 輕微起伏。
+- 眨眼：以兩個獨立眼皮覆蓋層短暫閉合。
+- 搖尾巴：以獨立 SVG 尾巴層左右擺動。
+- 點小狗也會觸發搖尾巴。
+注意：眨眼眼皮和尾巴是程式繪製的覆蓋層，不是從原照精密拆出的毛髮影格；位置可能需要依手機實際顯示微調。尾巴是補繪造型，並非原照片中的真實尾巴。
+
+GitHub 上傳：
+1. 先備份目前 index.html。
+2. 將本包 index.html 覆蓋 GitHub 專案根目錄的 index.html。
+3. 將 assets/dog-base.png、assets/room-bg.jpg、assets/dog-animation.js 上傳至 GitHub 的 assets/，覆蓋同名檔案。
+4. Commit changes。
+5. 保留原本 manifest.webmanifest、icon.svg、sw.js，不要刪除。
+6. Pages 更新後重新整理。若仍是舊版，先清除 Safari 該網站資料或稍後再測試快取。
+
+測試：
+- 開啟網頁後小狗應輕微呼吸。
+- 約每 3–6 秒會自動眨眼或搖尾巴。
+- 點小狗會觸發搖尾巴。
+- 開發者 Console 可執行 window.dachshundAnimation.status() 查看狀態。
