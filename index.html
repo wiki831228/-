@@ -88,47 +88,25 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
   transform-origin: center bottom;
 }
 
-/* 獨立眼皮與尾巴動畫層 */
-.pet-scene { isolation:isolate; }
-.pet-scene .photo { z-index:1; }
-.dog-eyelid {
-  position:absolute; z-index:3; width:8.1%; height:0;
-  top:18.1%; border-radius:50%;
-  background:linear-gradient(180deg,#2a1914 0%,#1b100e 65%,#5a3829 100%);
-  opacity:0; pointer-events:none;
-}
-.dog-eyelid-left { left:37.4%; }
-.dog-eyelid-right { left:55.8%; }
-.pet-scene.is-blinking .dog-eyelid {
-  height:2.4%; opacity:.98;
-  animation: eyelidClose 150ms ease-in-out;
-}
-@keyframes eyelidClose {
-  0% { height:0; opacity:0; }
-  55% { height:2.6%; opacity:1; }
-  100% { height:2.4%; opacity:.98; }
-}
-.dog-tail {
-  position:absolute; z-index:2; width:31%; height:25%;
-  right:4%; top:39%; overflow:visible;
-  transform-origin:13% 82%;
-  pointer-events:none;
-  filter:drop-shadow(0 3px 3px #0006);
-}
-.pet-scene.is-wagging .dog-tail {
-  animation: tailWag 260ms ease-in-out infinite alternate;
-}
-@keyframes tailWag {
-  from { transform:rotate(-19deg) translateY(2px); }
-  to { transform:rotate(19deg) translateY(-3px); }
-}
-.pet-scene.is-wagging .dog-tail .tail-shape {
-  transform-origin:12% 82%;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pet-scene.is-separated .photo,
-  .pet-scene.is-wagging .dog-tail { animation:none; }
-}
+/* ===== 溫暖木質寵物遊戲介面：第二張參考圖方向 ===== */
+:root{color-scheme:light;--bg:#f5e5ce;--panel:#8b4e26;--line:#d69a54;--cream:#ffe3b7;--gold:#f6bd62;--pink:#f28fa3}
+body{background:radial-gradient(ellipse at 50% 0%,#fff8e9 0,#f1d8b5 58%,#d7b18a 100%);color:#fff7e9}
+main{max-width:560px;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));gap:11px}
+header{background:linear-gradient(135deg,#9d5a2c,#673719);border:3px solid #e9b56e;border-radius:22px;padding:12px 15px;box-shadow:0 4px 0 #4d2a16, inset 0 2px 3px #ffdda1}
+.eyebrow{color:#ffe0ad;font-weight:800;letter-spacing:1.5px}.title{font-size:19px;color:#fff4df}
+.panel{background:linear-gradient(145deg,#99592e,#68391e);border:2px solid #d99a51;border-radius:20px;box-shadow:0 4px 0 #4e2b18,inset 0 1px 3px #ffdfac;padding:13px}
+.weather{color:#fff4df}.weather strong{font-size:18px}.muted{color:#f2d5ae}
+.pet{background:linear-gradient(180deg,#a96738,#74401f);border:3px solid #e6b36d;border-radius:24px;padding:14px 12px;box-shadow:0 5px 0 #4e2b18}
+.pet-scene{width:100%;max-width:500px;aspect-ratio:0.95;margin:8px auto 10px;position:relative;overflow:hidden;border-radius:18px;background:#d9bd98 url('./assets/room-bg.jpg') center/cover no-repeat;box-shadow:inset 0 0 0 2px #f6d39d,0 5px 15px #3e210d66}
+.pet-scene .photo{position:absolute;width:90%;height:91%;left:5%;bottom:0;object-fit:contain;object-position:center bottom;display:block;margin:0;border:0;border-radius:0;box-shadow:none;z-index:1;cursor:pointer;animation:dogBreathing 3.5s ease-in-out infinite;transform-origin:center bottom}
+.pet-scene.assets-pending .photo{width:100%;height:100%;object-fit:contain}
+.scene-caption{position:absolute;left:12px;bottom:10px;z-index:2;background:#78431fdd;border:1px solid #e8b36b;border-radius:14px;padding:7px 12px;font-size:12px;color:#fff0d7}
+.petname{font-size:25px;color:#fff0d6;text-shadow:0 2px 2px #452411}.namebox{max-width:100%;margin:9px 0}.namebox input{background:#fff0d7;color:#58351f;border:2px solid #d9a15d;border-radius:13px}.namebox button{background:linear-gradient(#ffdb91,#edae4f);color:#573015;border:2px solid #ffe0a5;border-radius:13px;box-shadow:0 3px 0 #6b3b1b}
+.speech{color:#ffe0a7;font-weight:700}.stats{gap:9px}.stathead{color:#fff1db;font-weight:700}.meter{height:13px;background:#57321f;border:1px solid #edc083}.fill{box-shadow:inset 0 1px 2px #fff8}
+.actions{gap:9px}.actions button{background:linear-gradient(#ffe5b9,#f4c47e);color:#60391e;border:2px solid #fff0ce;border-radius:17px;padding:14px 6px;font-size:16px;box-shadow:0 4px 0 #75421f,inset 0 1px 3px #fff}.actions button:active{transform:translateY(2px);box-shadow:0 2px 0 #75421f}.actions .secondary{background:linear-gradient(#9d633c,#754322)!important;color:#fff0d8!important;border:1px solid #e5b777!important}
+.row{color:#fff0d8}.count{color:#ffe0a5}.moods{grid-template-columns:repeat(4,1fr);gap:8px}.mood{background:linear-gradient(#a66a40,#784321);border:2px solid #d9a05e;border-radius:15px;color:#fff1db;box-shadow:0 3px 0 #4f2c17;padding:9px 3px}.mood b{font-size:25px}.notice{background:#fff0d7;color:#75421f;border:2px solid #d99b54}footer{color:#8b5a37}
+@keyframes dogBreathing{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
+@media(min-width:480px){.pet-scene{aspect-ratio:1.08}.pet-scene .photo{width:84%;height:94%;left:8%}}
 
 </style>
 </head>
@@ -143,21 +121,7 @@ button{cursor:pointer}.namebox button{background:#e8ad5c;color:#24190f;border:0;
  <div class="eyebrow">TODAY'S BOSS</div>
 <div class="pet-scene" id="petScene">
   <img class="photo" id="dogSprite" src="./assets/dog-base.png" alt="臘腸狗">
-  <span class="dog-eyelid dog-eyelid-left" aria-hidden="true"></span>
-  <span class="dog-eyelid dog-eyelid-right" aria-hidden="true"></span>
-  <svg class="dog-tail" viewBox="0 0 180 130" aria-hidden="true">
-    <defs>
-      <linearGradient id="tailFur" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#17100e"/>
-        <stop offset=".48" stop-color="#39231b"/>
-        <stop offset=".78" stop-color="#68402c"/>
-        <stop offset="1" stop-color="#1c1210"/>
-      </linearGradient>
-    </defs>
-    <path class="tail-shape" d="M12 105 C40 75 55 35 91 22 C120 10 148 28 155 51 C162 75 145 98 126 103 C137 83 129 64 111 61 C88 56 69 83 54 111 Z" fill="url(#tailFur)" stroke="#170f0d" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M34 93 Q72 47 110 37 M51 104 Q86 65 129 59" fill="none" stroke="#8b6041" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
-  </svg>
-
+  <div class="scene-caption" aria-hidden="true">🐾 今天也要一起玩！</div>
 </div>
  <div class="petname" id="petNameDisplay">小臘腸</div>
  <div class="namebox"><input id="petNameInput" maxlength="12" placeholder="幫電子狗取個名字" aria-label="電子狗名字"><button id="saveName" type="button">儲存名字</button></div>
@@ -230,6 +194,5 @@ async function weather(){
 weather();setInterval(weather,30*60*1000);
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-
 <script src="./assets/dog-animation.js"></script>
 </body></html>
